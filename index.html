@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SPIN THE FATE — Truth. Dares. Chaos. Fate Decides.</title>
+  <meta name="description" content="Spin the Fate: Modern family-friendly carnival party game with truth, dares, duos, risk, and destiny." />
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Top Global Carnival Header -->
+  <header class="global-header">
+    <div class="header-left">
+      <div class="carnival-logo">
+        <span class="logo-star">⭐</span>
+        <span class="logo-text">SPIN THE FATE</span>
+      </div>
+      <div id="header-round-badge" class="round-badge">ROUND 1</div>
+      <div id="header-player-chip" class="header-player-chip" style="display: none;"></div>
+    </div>
+    
+    <div class="header-right">
+      <!-- Persistent Global Audio Control Button -->
+      <button class="global-mute-btn" id="btn-global-audio" aria-label="Toggle Global Audio">
+        <span class="icon">🔊</span>
+        <span class="label">AUDIO ON</span>
+      </button>
+
+      <button class="header-icon-btn" id="btn-header-scoreboard" title="Scoreboard" aria-label="Scoreboard">
+        🏆 <span class="btn-text-desktop">Scores</span>
+      </button>
+      
+      <button class="header-icon-btn" id="btn-header-rules" title="Rules & Scoring" aria-label="Rules & Scoring">
+        📜 <span class="btn-text-desktop">Rules</span>
+      </button>
+      
+      <button class="header-icon-btn" id="btn-header-settings" title="Settings" aria-label="Settings">
+        ⚙️
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Game Stage -->
+  <main class="game-container">
+
+    <!-- SCREEN 1: HOME SCREEN -->
+    <section id="screen-home" class="game-screen active">
+      <div class="home-hero-card">
+        <div class="tent-flag">🎪 GRAND CARNIVAL OF DESTINY 🎪</div>
+        <h1 class="game-title">SPIN THE FATE</h1>
+        <p class="game-tagline">Truth. Dares. Chaos. Fate Decides.</p>
+        
+        <div class="hero-wheel-preview">
+          <div class="preview-wheel-glow"></div>
+          <div class="preview-badge">🎡 10 FATE CATEGORIES 🎡</div>
+        </div>
+
+        <div class="home-action-buttons">
+          <button id="btn-home-start" class="btn btn-gold btn-xl pulse-btn">
+            <span class="btn-icon">⚡</span>
+            <span>START GAME</span>
+          </button>
+          
+          <div class="home-sub-buttons">
+            <button id="btn-home-how" class="btn btn-secondary">
+              <span>📖 HOW TO PLAY</span>
+            </button>
+            <button id="btn-home-rules" class="btn btn-secondary">
+              <span>🏆 SCORING & RULES</span>
+            </button>
+            <button id="btn-home-settings" class="btn btn-secondary">
+              <span>⚙️ SETTINGS</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: PLAYER SETUP -->
+    <section id="screen-players" class="game-screen">
+      <div class="carnival-card player-setup-panel">
+        <div class="panel-header">
+          <h2>🎪 GATHER YOUR PLAYERS</h2>
+          <p class="panel-sub">Add between 2 and 12 players to enter the circle of Fate.</p>
+          <span id="player-count-display" class="player-counter-badge">4 / 12 Players</span>
+        </div>
+
+        <div class="add-player-row">
+          <input type="text" id="player-name-input" placeholder="Enter player name..." maxlength="16" autocomplete="off" />
+          <button id="btn-add-player" class="btn btn-primary">
+            <span>+ ADD PLAYER</span>
+          </button>
+        </div>
+
+        <div id="player-setup-list" class="players-grid">
+          <!-- Dynamically populated by App.renderPlayerSetupList() -->
+        </div>
+
+        <div class="setup-footer">
+          <button id="btn-start-fate" class="btn btn-gold btn-xl pulse-btn">
+            <span>🔮 START FATE</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: DRAMATIC REVEAL -->
+    <section id="screen-reveal" class="game-screen">
+      <div class="reveal-stage">
+        <div class="spotlight"></div>
+        <div class="reveal-banner">⚡ FATE HAS CHOSEN... ⚡</div>
+        <div class="reveal-avatar-container">
+          <div id="reveal-player-avatar" class="reveal-avatar">🎪</div>
+        </div>
+        <h2 id="reveal-player-name" class="reveal-name">SREE</h2>
+        <p class="reveal-sub">Take the stage! Step up to the Fate Wheel!</p>
+        <button id="btn-reveal-continue" class="btn btn-gold btn-lg">
+          <span>STEP UP TO THE WHEEL 🎡</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: FATE WHEEL SCREEN -->
+    <section id="screen-wheel" class="game-screen">
+      <div class="wheel-stage-container">
+        
+        <div id="wheel-player-banner" class="wheel-active-banner">
+          <!-- Populated dynamically with current player info -->
+        </div>
+
+        <div class="wheel-wrapper">
+          <canvas id="fateWheelCanvas" width="420" height="420"></canvas>
+        </div>
+
+        <div class="wheel-controls">
+          <button id="btn-spin-wheel" class="btn btn-gold btn-xl pulse-btn">
+            <span class="btn-icon">🎡</span>
+            <span>SPIN THE FATE</span>
+          </button>
+
+          <button id="btn-use-fate-token" class="btn btn-token" disabled>
+            <span>🔮 USE FATE TOKEN (1)</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SCREEN 5: CATEGORY GAMEPLAY CARD -->
+    <section id="screen-gameplay" class="game-screen">
+      <div class="carnival-card gameplay-card">
+        
+        <div class="gameplay-header">
+          <div id="gameplay-cat-badge" class="cat-pill-badge">🔥 DARE</div>
+          <h2 id="gameplay-task-title" class="task-title">ARUN'S DARE FOR SREE</h2>
+        </div>
+
+        <div id="gameplay-roles-container" class="roles-banner">
+          <!-- Role badges (Performer / Dare Master / Duo Partner) -->
+        </div>
+
+        <div class="challenge-box">
+          <p id="gameplay-challenge-text" class="challenge-statement">
+            Loading challenge from Fate's vault...
+          </p>
+        </div>
+
+        <div id="gameplay-stakes-box" class="stakes-container">
+          <!-- Stakes preview: Reward vs Penalty -->
+        </div>
+
+        <div id="gameplay-target-box" class="target-selection-container" style="display: none;">
+          <!-- Dynamically populated when statement requires target player selection -->
+        </div>
+
+        <div id="gameplay-buttons-box" class="gameplay-actions">
+          <!-- Action Buttons (NICE / FAR or Claim or Confirm Target) -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SCREEN 6: WINNER CELEBRATION -->
+    <section id="screen-winner" class="game-screen">
+      <canvas id="confettiCanvas" class="confetti-canvas"></canvas>
+
+      <div class="winner-stage">
+        <div class="winner-crown">👑 🏆 👑</div>
+        <div class="winner-title-badge">FATE HAS SPOKEN!</div>
+        <h1 class="winner-headline">GRAND WINNER</h1>
+        
+        <div class="winner-champion-box">
+          <span id="winner-display-name" class="winner-name">SREE</span>
+          <span id="winner-display-score" class="winner-score">10 POINTS</span>
+        </div>
+
+        <!-- Randomized Winner Video Player Container -->
+        <div id="winner-video-container" class="winner-video-box" style="display: none;">
+          <video id="winner-video-player" playsinline autoplay muted class="winner-video"></video>
+        </div>
+
+        <div class="winner-actions">
+          <button id="btn-winner-play-again" class="btn btn-gold btn-lg">
+            <span>🔄 PLAY AGAIN</span>
+          </button>
+          <button id="btn-winner-home" class="btn btn-secondary btn-lg">
+            <span>🏠 RETURN HOME</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- OVERLAY 1: CATEGORY MEDIA SPLASH (2.6s Presentation) -->
+  <div id="category-media-overlay" class="category-media-splash">
+    <div class="splash-card">
+      <h2 id="category-media-title" class="splash-title">YOU GOT LUCKY!</h2>
+      <div class="splash-image-frame">
+        <img id="category-media-img" src="./images/lucky.png" alt="Category Artwork" class="splash-img" />
+      </div>
+      <p id="category-media-subtitle" class="splash-subtitle">Fate is preparing your challenge...</p>
+      <div class="splash-progress-bar">
+        <div class="progress-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERLAY 2: RESULT FEEDBACK SPLASH -->
+  <div id="result-feedback-overlay" class="result-feedback-splash">
+    <div class="result-feedback-card">
+      <div id="result-feedback-icon" class="feedback-icon">🎉</div>
+      <h2 id="result-feedback-title" class="feedback-title">NICE!</h2>
+      <div id="result-feedback-points" class="feedback-points points-gain">+1 Point</div>
+    </div>
+  </div>
+
+  <!-- MODAL: SCOREBOARD -->
+  <div id="modal-scoreboard" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>🏆 LIVE SCOREBOARD</h3>
+        <button class="modal-close-btn" aria-label="Close modal">✕</button>
+      </div>
+      <div id="modal-scoreboard-table" class="modal-body">
+        <!-- Rendered by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: HOW TO PLAY -->
+  <div id="modal-how-to-play" class="modal-overlay">
+    <div class="modal-card modal-card-lg">
+      <div class="modal-header">
+        <h3>📖 HOW TO PLAY</h3>
+        <button class="modal-close-btn" aria-label="Close modal">✕</button>
+      </div>
+      <div id="how-to-play-content" class="modal-body scrollable-modal">
+        <!-- Rendered by instructions.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SCORING & RULES -->
+  <div id="modal-scoring" class="modal-overlay">
+    <div class="modal-card modal-card-lg">
+      <div class="modal-header">
+        <h3>🏆 SCORING & RULES</h3>
+        <button class="modal-close-btn" aria-label="Close modal">✕</button>
+      </div>
+      <div id="scoring-rules-content" class="modal-body scrollable-modal">
+        <!-- Rendered by instructions.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SETTINGS -->
+  <div id="modal-settings" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>⚙️ GAME SETTINGS</h3>
+        <button class="modal-close-btn" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body">
+        
+        <div class="settings-row">
+          <div class="settings-info">
+            <strong>Game Sound Effects</strong>
+            <span>Toggle all music, spins and sounds</span>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" class="settings-sound-toggle" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="settings-row">
+          <div class="settings-info">
+            <strong>Master Volume</strong>
+            <span>Adjust game sound intensity</span>
+          </div>
+          <input type="range" class="volume-slider" min="0" max="100" value="80" />
+        </div>
+
+        <hr class="settings-divider" />
+
+        <div class="settings-actions">
+          <button id="btn-reset-game" class="btn btn-warning btn-block">
+            <span>🔄 Reset Current Game</span>
+          </button>
+          <button id="btn-reset-players" class="btn btn-danger btn-block">
+            <span>🗑️ Reset Players to Default</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- All JavaScript Modules Loaded in Strict Dependency Order -->
+  <script src="./audio.js"></script>
+  <script src="./players.js"></script>
+  <script src="./wheel.js"></script>
+  <script src="./game.js"></script>
+  <script src="./instructions.js"></script>
+  <script src="./app.js"></script>
+
+</body>
+</html>
