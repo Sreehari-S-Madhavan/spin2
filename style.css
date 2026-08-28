@@ -1038,10 +1038,10 @@ body {
 }
 
 .splash-image-frame {
-  width: 210px;
-  height: 210px;
+  width: 315px;
+  height: 315px;
   max-width: 75vw;
-  max-height: 35vh;
+  max-height: 52.5vh;
   margin: 0 auto 16px auto;
   border-radius: 20px;
   overflow: hidden;
